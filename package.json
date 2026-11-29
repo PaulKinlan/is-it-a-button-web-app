@@ -18,14 +18,14 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "preact": "^10.29.1"
+    "preact": "^11.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^26.6.11",
     "happy-dom": "^21.0.4",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.7",
-    "vitest": "^4.1.12",
-    "wrangler": "^4.158.0"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.168.0"
   }
 }
