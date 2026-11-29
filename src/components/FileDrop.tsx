@@ -1,25 +1,26 @@
 import { useEffect, useState } from "preact/hooks";
-import { IS_BROWSER } from "fresh/runtime";
-import { TensorFlow } from "../components/TensorFlow.tsx";
+import { TensorFlow } from "./TensorFlow.tsx";
+
+/** Pinned so a new release of the custom element can't change behaviour. */
+export const FILE_DROP_ELEMENT_URL = "https://esm.sh/file-drop-element@1.0.1";
 
 /**
- * Minimal typing for the <file-drop> custom element so JSX accepts it.
- * Fresh 1 kept this in a separate missing-types.ts that augmented the
- * `preact` module; declaring it alongside the only component that uses the
- * element keeps the two together.
+ * Minimal typing for the <file-drop> custom element so JSX accepts it. It is
+ * declared alongside the only component that uses the element.
  */
 interface FileDropEvent extends Event {
   files: File[];
 }
 
 declare module "preact" {
-  // deno-lint-ignore no-namespace
   namespace JSX {
     interface IntrinsicElements {
       "file-drop": {
         accept?: string;
         multiple?: boolean;
-        children?: unknown;
+        onfiledrop?: (event: Event) => void;
+        "data-ready"?: string;
+        children?: ComponentChildren;
       };
     }
   }
@@ -28,26 +29,32 @@ declare module "preact" {
 interface FileDropProps {
   accept: string;
   multiple?: boolean;
+  /** Overridable so tests don't reach for the CDN. */
+  loadElement?: () => Promise<unknown>;
 }
 
-export default function FileDrop({ accept, multiple }: FileDropProps) {
+function loadFileDropElement(): Promise<unknown> {
+  return import(/* @vite-ignore */ FILE_DROP_ELEMENT_URL);
+}
+
+export default function FileDrop(
+  { accept, multiple, loadElement = loadFileDropElement }: FileDropProps,
+) {
   const [files, setFiles] = useState<File[]>([]);
   const [ready, setReady] = useState(false);
 
-  // The custom element is browser-only. Fresh 1 used a top-level await inside
-  // an `if (IS_BROWSER)`, which blocks island hydration and has no way to
-  // report failure. Loading it in an effect keeps hydration synchronous and
-  // lets the drop zone stay usable (via the file input) if the CDN is down.
+  // The custom element only adds drag-and-drop. Loading it in an effect keeps
+  // the first render synchronous and leaves the drop zone usable (via the
+  // file input) if the CDN is down.
   useEffect(() => {
-    if (!IS_BROWSER) return;
     let cancelled = false;
-    import("https://esm.sh/file-drop-element@1.0.1")
+    loadElement()
       .then(() => !cancelled && setReady(true))
       .catch((err) => console.error("file-drop-element failed to load", err));
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadElement]);
 
   const onFileDrop = (event: Event) => {
     setFiles(Array.from((event as FileDropEvent).files ?? []));
@@ -61,7 +68,6 @@ export default function FileDrop({ accept, multiple }: FileDropProps) {
   return (
     <div>
       <file-drop
-        // @ts-ignore custom element event, not a standard JSX handler
         onfiledrop={onFileDrop}
         accept={accept}
         multiple={multiple}

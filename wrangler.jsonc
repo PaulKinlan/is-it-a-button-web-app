@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "is-it-a-button-web-app",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // A static site: `vite build` writes ./dist (the app bundle plus everything
+  // in ./public, including the TensorFlow.js model shards) and Workers Static
+  // Assets serves it. There is no Worker script, so no `main`.
+  "assets": {
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  }
+}
