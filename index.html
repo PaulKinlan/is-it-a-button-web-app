@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Is it a button?</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/style.css" />
+    <!-- TensorFlow.js is loaded from the CDN as a classic script and used via
+         the `tf` global by src/lib/classify.ts. Pinned to a major rather than
+         @latest so a breaking release can't silently change inference
+         behaviour. It is render-blocking on purpose: the module script below
+         is deferred, so `tf` is always defined before the app mounts. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4/dist/tf.min.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>
+      <p>Is it a button? needs JavaScript to run its in-browser classifier.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

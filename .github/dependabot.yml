@@ -1,0 +1,36 @@
+# Dependabot keeps npm packages and GitHub Actions current.
+#
+# Each ecosystem has two groups so updates arrive as at most two pull requests
+# per ecosystem per run: one for routine version bumps and one for security
+# fixes (the latter needs "Dependabot security updates" enabled on the repo).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      version-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      version-updates:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"

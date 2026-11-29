@@ -1,6 +1,6 @@
-import FileDrop from "../islands/File.tsx";
+import FileDrop from "./components/FileDrop.tsx";
 
-export default function Home() {
+export default function App() {
   return (
     <div class="wrapper">
       <div class="content" role="main">

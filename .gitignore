@@ -1,3 +1,6 @@
 node_modules/
-_fresh/
+dist/
+.wrangler/
+.dev.vars*
+.env*
 vite.config.ts.timestamp*

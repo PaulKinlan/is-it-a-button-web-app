@@ -11,8 +11,8 @@
   --color-text-main: #000000;
   --color-primary: #FFFF00;
   --wrapper-height: 87vh;
-  --font-family: "HK Grotesk";
-  --font-family-header: "HK Grotesk";
+  --font-family: "HK Grotesk", system-ui, sans-serif;
+  --font-family-header: "HK Grotesk", system-ui, sans-serif;
 }
 
 /* Basic page style resets */
@@ -20,21 +20,14 @@
   box-sizing: border-box;
 }
 
-/* Import fonts */
-@font-face {
-  font-family: HK Grotesk;
-  src: url("https://cdn.glitch.me/605e2a51-d45f-4d87-a285-9410ad350515%2FHKGrotesk-Regular.otf?v=1603136326027")
-    format("opentype");
-}
-@font-face {
-  font-family: HK Grotesk;
-  font-weight: bold;
-  src: url("https://cdn.glitch.me/605e2a51-d45f-4d87-a285-9410ad350515%2FHKGrotesk-Bold.otf?v=1603136323437")
-    format("opentype");
-}
+/*
+  HK Grotesk used to be loaded from cdn.glitch.me, which now answers 410 Gone.
+  The name stays first so a locally installed copy is still used; otherwise
+  the page falls back to the system UI font instead of a failed request.
+*/
 
 body {
-  font-family: HK Grotesk;
+  font-family: "HK Grotesk", system-ui, sans-serif;
   background-color: var(--color-bg);
 }
 
@@ -55,7 +48,7 @@ body {
 /* Very light scaling for our illustration */
 .title {
   color: #2800FF;
-  font-family: HK Grotesk;
+  font-family: "HK Grotesk", system-ui, sans-serif;
   font-style: normal;
   font-weight: bold;
   font-size: 100px;
